@@ -1,0 +1,594 @@
+{% extends "base.html" %}
+
+{% block title %}뉴스 & 인사이트 - CryptoFuturesHub{% endblock %}
+
+{% block meta_description %}가상화폐 선물/옵션 거래 최신 뉴스와 전문가 분석. 시장 동향, 거래소 업데이트, 투자 인사이트를 실시간으로 확인하세요.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="py-5 bg-gradient-primary text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="fas fa-newspaper me-3"></i>뉴스 & 인사이트
+                </h1>
+                <p class="lead mb-4">
+                    가상화폐 시장의 최신 동향과 전문가 분석을 
+                    실시간으로 확인하고 투자 기회를 놓치지 마세요.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <span class="badge bg-warning text-dark fs-6 px-3 py-2">
+                        <i class="fas fa-clock me-1"></i>실시간 업데이트
+                    </span>
+                    <span class="badge bg-success fs-6 px-3 py-2">
+                        <i class="fas fa-user-tie me-1"></i>전문가 분석
+                    </span>
+                    <span class="badge bg-info fs-6 px-3 py-2">
+                        <i class="fas fa-chart-line me-1"></i>시장 인사이트
+                    </span>
+                </div>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <div class="hero-stats">
+                    <i class="fas fa-globe fa-5x text-warning opacity-75"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured News -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center mb-4">
+            <div class="col">
+                <h2 class="fw-bold">주요 뉴스</h2>
+            </div>
+            <div class="col-auto">
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-primary active" data-category="all">전체</button>
+                    <button type="button" class="btn btn-outline-primary" data-category="market">시장</button>
+                    <button type="button" class="btn btn-outline-primary" data-category="exchanges">거래소</button>
+                    <button type="button" class="btn btn-outline-primary" data-category="analysis">분석</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hero Article -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="card border-0 shadow-lg hero-article">
+                    <div class="row g-0">
+                        <div class="col-md-6">
+                            <div class="card-img-placeholder bg-primary d-flex align-items-center justify-content-center" style="height: 300px;">
+                                <i class="fas fa-chart-line fa-5x text-white opacity-75"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card-body h-100 d-flex flex-column p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <span class="badge bg-danger me-2">긴급</span>
+                                    <small class="text-muted">2024-01-15 | 전문가 분석</small>
+                                </div>
+                                <h2 class="fw-bold mb-3">비트코인 ETF 승인으로 선물 거래량 급증</h2>
+                                <p class="text-muted mb-4 flex-grow-1">
+                                    미국 SEC의 비트코인 현물 ETF 승인 이후 선물 거래량이 300% 증가했습니다. 
+                                    주요 거래소들의 대응 전략과 투자자들이 알아야 할 핵심 포인트를 분석해보겠습니다.
+                                </p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-eye me-1 text-muted"></i>
+                                        <small class="text-muted me-3">15,234 조회</small>
+                                        <i class="fas fa-comment me-1 text-muted"></i>
+                                        <small class="text-muted">89 댓글</small>
+                                    </div>
+                                    <a href="/news/bitcoin-etf-futures-surge" class="btn btn-primary">
+                                        전체 읽기 <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- News Grid -->
+        <div class="row g-4" id="newsContainer">
+            {% for article in news %}
+            <div class="col-lg-4 col-md-6 news-item" data-category="market">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-img-placeholder bg-success d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-coins fa-3x text-white"></i>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-success me-2">시장</span>
+                            <small class="text-muted">{{ article.date }}</small>
+                        </div>
+                        <h5 class="fw-bold mb-2">{{ article.title }}</h5>
+                        <p class="text-muted mb-3 flex-grow-1">{{ article.summary }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>5분 읽기
+                            </small>
+                            <a href="{{ article.url }}" class="btn btn-outline-success btn-sm">
+                                읽기 <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            
+            <!-- Additional News Items -->
+            <div class="col-lg-4 col-md-6 news-item" data-category="exchanges">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-img-placeholder bg-warning d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-building fa-3x text-dark"></i>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-warning text-dark me-2">거래소</span>
+                            <small class="text-muted">2024-01-14</small>
+                        </div>
+                        <h5 class="fw-bold mb-2">바이낸스, 새로운 선물 상품 출시</h5>
+                        <p class="text-muted mb-3 flex-grow-1">
+                            바이낸스가 알트코인 선물 거래에 새로운 상품을 추가했습니다. 
+                            더 다양한 투자 기회와 헤징 전략을 제공합니다.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>3분 읽기
+                            </small>
+                            <a href="/news/binance-new-futures" class="btn btn-outline-warning btn-sm">
+                                읽기 <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 news-item" data-category="analysis">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-img-placeholder bg-info d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-chart-bar fa-3x text-white"></i>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-info me-2">분석</span>
+                            <small class="text-muted">2024-01-13</small>
+                        </div>
+                        <h5 class="fw-bold mb-2">2024년 DeFi 옵션 시장 전망</h5>
+                        <p class="text-muted mb-3 flex-grow-1">
+                            탈중앙화 옵션 프로토콜의 성장과 함께 
+                            새로운 투자 기회가 열리고 있습니다.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>8분 읽기
+                            </small>
+                            <a href="/news/defi-options-2024" class="btn btn-outline-info btn-sm">
+                                읽기 <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 news-item" data-category="market">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-img-placeholder bg-danger d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-exclamation-triangle fa-3x text-white"></i>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-danger me-2">시장</span>
+                            <small class="text-muted">2024-01-12</small>
+                        </div>
+                        <h5 class="fw-bold mb-2">고레버리지 거래의 위험성과 대응법</h5>
+                        <p class="text-muted mb-3 flex-grow-1">
+                            최근 급격한 시장 변동성으로 인한 
+                            청산 사례가 증가하고 있습니다.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>6분 읽기
+                            </small>
+                            <a href="/news/high-leverage-risks" class="btn btn-outline-danger btn-sm">
+                                읽기 <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 news-item" data-category="exchanges">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-img-placeholder bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-shield-alt fa-3x text-white"></i>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-secondary me-2">거래소</span>
+                            <small class="text-muted">2024-01-11</small>
+                        </div>
+                        <h5 class="fw-bold mb-2">거래소 보안 강화 동향</h5>
+                        <p class="text-muted mb-3 flex-grow-1">
+                            주요 거래소들이 사용자 자산 보호를 위해 
+                            도입하고 있는 최신 보안 기술을 살펴봅니다.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>4분 읽기
+                            </small>
+                            <a href="/news/exchange-security-trends" class="btn btn-outline-secondary btn-sm">
+                                읽기 <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 news-item" data-category="analysis">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-img-placeholder bg-dark d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-brain fa-3x text-white"></i>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-dark me-2">분석</span>
+                            <small class="text-muted">2024-01-10</small>
+                        </div>
+                        <h5 class="fw-bold mb-2">AI 기반 거래 알고리즘의 미래</h5>
+                        <p class="text-muted mb-3 flex-grow-1">
+                            인공지능이 가상화폐 거래에 미치는 영향과 
+                            개인 투자자가 알아야 할 대응 전략입니다.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>7분 읽기
+                            </small>
+                            <a href="/news/ai-trading-future" class="btn btn-outline-dark btn-sm">
+                                읽기 <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Load More -->
+        <div class="text-center mt-5">
+            <button class="btn btn-outline-primary btn-lg" id="loadMoreBtn">
+                <i class="fas fa-plus me-2"></i>더 많은 뉴스 보기
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Market Overview -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="fw-bold text-center mb-4">시장 현황</h2>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm text-center">
+                    <div class="card-body">
+                        <i class="fas fa-bitcoin fa-3x text-warning mb-3"></i>
+                        <h4 class="fw-bold text-warning">$42,350</h4>
+                        <p class="text-muted mb-1">비트코인</p>
+                        <span class="badge bg-success">+2.5%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm text-center">
+                    <div class="card-body">
+                        <i class="fab fa-ethereum fa-3x text-primary mb-3"></i>
+                        <h4 class="fw-bold text-primary">$2,580</h4>
+                        <p class="text-muted mb-1">이더리움</p>
+                        <span class="badge bg-danger">-1.2%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm text-center">
+                    <div class="card-body">
+                        <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+                        <h4 class="fw-bold text-success">$1.2T</h4>
+                        <p class="text-muted mb-1">총 시가총액</p>
+                        <span class="badge bg-success">+0.8%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm text-center">
+                    <div class="card-body">
+                        <i class="fas fa-fire fa-3x text-danger mb-3"></i>
+                        <h4 class="fw-bold text-danger">68</h4>
+                        <p class="text-muted mb-1">공포탐욕지수</p>
+                        <span class="badge bg-warning text-dark">중립</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Signup -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="fw-bold mb-3">
+                    <i class="fas fa-bell me-2"></i>뉴스 알림 받기
+                </h2>
+                <p class="lead mb-4">
+                    중요한 시장 뉴스와 거래소 업데이트를 
+                    가장 먼저 받아보세요!
+                </p>
+                
+                <form class="newsletter-form" id="newsAlertForm">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="input-group input-group-lg">
+                                <input type="email" 
+                                       class="form-control" 
+                                       placeholder="이메일 주소를 입력하세요"
+                                       required>
+                                <button class="btn btn-warning" type="submit">
+                                    <i class="fas fa-bell me-1"></i>알림 받기
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="checkbox" id="instantAlerts">
+                        <label class="form-check-label" for="instantAlerts">
+                            긴급 뉴스 즉시 알림 받기
+                        </label>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Category filter functionality
+    const categoryButtons = document.querySelectorAll('[data-category]');
+    const newsItems = document.querySelectorAll('.news-item');
+    
+    categoryButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const category = this.getAttribute('data-category');
+            
+            // Update active button
+            categoryButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Filter news items
+            newsItems.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = '';
+                    item.classList.add('fade-in-up');
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+    
+    // Load more functionality
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    let currentPage = 1;
+    
+    loadMoreBtn.addEventListener('click', function() {
+        // Show loading state
+        const originalText = this.innerHTML;
+        this.innerHTML = '<span class="loading"></span> 로딩 중...';
+        this.disabled = true;
+        
+        // Simulate API call
+        setTimeout(() => {
+            // In real implementation, this would load more articles from API
+            currentPage++;
+            
+            // Reset button
+            this.innerHTML = originalText;
+            this.disabled = false;
+            
+            // Show success message
+            showNotification('새로운 뉴스를 불러왔습니다!', 'success');
+        }, 1500);
+    });
+    
+    // News alert form
+    const newsAlertForm = document.getElementById('newsAlertForm');
+    
+    newsAlertForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const emailInput = this.querySelector('input[type="email"]');
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const instantAlerts = document.getElementById('instantAlerts').checked;
+        const email = emailInput.value.trim();
+        
+        if (!isValidEmail(email)) {
+            showNotification('올바른 이메일 주소를 입력해주세요.', 'error');
+            return;
+        }
+        
+        // Show loading state
+        const originalBtnText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<span class="loading"></span> 등록 중...';
+        submitBtn.disabled = true;
+        
+        // Simulate API call
+        setTimeout(() => {
+            // Success
+            showNotification('뉴스 알림 등록이 완료되었습니다!', 'success');
+            this.reset();
+            
+            // Store subscription
+            const subscriptions = JSON.parse(localStorage.getItem('newsAlerts') || '[]');
+            subscriptions.push({
+                email: email,
+                instantAlerts: instantAlerts,
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('newsAlerts', JSON.stringify(subscriptions));
+            
+            // Reset button
+            submitBtn.innerHTML = originalBtnText;
+            submitBtn.disabled = false;
+        }, 1500);
+    });
+    
+    // Article click tracking
+    const articleLinks = document.querySelectorAll('a[href^="/news/"]');
+    
+    articleLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            const articleId = this.getAttribute('href').split('/').pop();
+            trackArticleView(articleId);
+        });
+    });
+    
+    function trackArticleView(articleId) {
+        // Store in localStorage for analytics
+        const views = JSON.parse(localStorage.getItem('articleViews') || '[]');
+        views.push({
+            articleId: articleId,
+            timestamp: new Date().toISOString(),
+            referrer: document.referrer
+        });
+        localStorage.setItem('articleViews', JSON.stringify(views));
+        
+        console.log('Article view tracked:', articleId);
+    }
+    
+    // Auto-refresh market data (simulate)
+    setInterval(updateMarketData, 30000); // Update every 30 seconds
+    
+    function updateMarketData() {
+        // In real implementation, this would fetch live data from API
+        console.log('Market data updated');
+    }
+});
+
+function isValidEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}
+
+function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.className = `notification notification-${type}`;
+    
+    const icon = type === 'success' ? 'fa-check-circle' : 
+                 type === 'error' ? 'fa-exclamation-circle' : 
+                 'fa-info-circle';
+    
+    const color = type === 'success' ? '#28a745' : 
+                  type === 'error' ? '#dc3545' : 
+                  '#17a2b8';
+    
+    notification.innerHTML = `
+        <i class="fas ${icon} me-2"></i>
+        ${message}
+    `;
+    
+    notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: white;
+        color: ${color};
+        border: 1px solid ${color};
+        border-radius: 8px;
+        padding: 15px 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 1050;
+        max-width: 350px;
+        animation: slideInRight 0.3s ease-out;
+        font-weight: 500;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOutRight 0.3s ease-in';
+        setTimeout(() => {
+            if (document.body.contains(notification)) {
+                document.body.removeChild(notification);
+            }
+        }, 300);
+    }, 4000);
+}
+</script>
+
+<style>
+.hero-article {
+    transition: transform 0.3s ease;
+}
+
+.hero-article:hover {
+    transform: translateY(-5px);
+}
+
+.card-img-placeholder {
+    background: linear-gradient(135deg, var(--bs-primary), var(--bs-secondary));
+}
+
+.news-item {
+    transition: transform 0.3s ease;
+}
+
+.news-item:hover {
+    transform: translateY(-3px);
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+.loading {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+</style>
+{% endblock %}

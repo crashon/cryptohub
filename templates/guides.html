@@ -1,0 +1,601 @@
+{% extends "base.html" %}
+
+{% block title %}가이드 & 교육 - CryptoFuturesHub{% endblock %}
+
+{% block meta_description %}가상화폐 선물/옵션 거래 완벽 가이드. 초보자부터 전문가까지, 단계별 학습으로 안전하고 수익성 높은 거래 방법을 배워보세요.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="py-5 bg-gradient-primary text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="fas fa-graduation-cap me-3"></i>가이드 & 교육
+                </h1>
+                <p class="lead mb-4">
+                    초보자부터 전문가까지, 단계별 학습으로 
+                    안전하고 수익성 높은 거래 방법을 배워보세요.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <span class="badge bg-warning text-dark fs-6 px-3 py-2">
+                        <i class="fas fa-users me-1"></i>50,000+ 수강생
+                    </span>
+                    <span class="badge bg-success fs-6 px-3 py-2">
+                        <i class="fas fa-star me-1"></i>4.8/5 평점
+                    </span>
+                    <span class="badge bg-info fs-6 px-3 py-2">
+                        <i class="fas fa-clock me-1"></i>무료 학습
+                    </span>
+                </div>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <div class="hero-stats">
+                    <i class="fas fa-chart-line fa-5x text-warning opacity-75"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Learning Path -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">학습 경로</h2>
+            <p class="text-muted">체계적인 단계별 학습으로 전문가가 되어보세요</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm learning-path-card" data-level="beginner">
+                    <div class="card-header bg-success text-white text-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-seedling me-2"></i>초급자 과정
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center mb-3">
+                            <div class="progress-circle bg-success text-white d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 50%;">
+                                <span class="fw-bold">1-3</span>
+                            </div>
+                        </div>
+                        <h6 class="fw-bold text-center mb-3">기초부터 시작</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                가상화폐 기초 개념
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                거래소 사용법
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                기본적인 차트 읽기
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                리스크 관리 기초
+                            </li>
+                        </ul>
+                        <div class="text-center mt-3">
+                            <span class="badge bg-success">3-5시간 소요</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm learning-path-card" data-level="intermediate">
+                    <div class="card-header bg-warning text-dark text-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-line me-2"></i>중급자 과정
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center mb-3">
+                            <div class="progress-circle bg-warning text-dark d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 50%;">
+                                <span class="fw-bold">4-7</span>
+                            </div>
+                        </div>
+                        <h6 class="fw-bold text-center mb-3">실전 거래 기술</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-check text-warning me-2"></i>
+                                선물 거래 심화
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-warning me-2"></i>
+                                기술적 분석 고급
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-warning me-2"></i>
+                                포트폴리오 관리
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-warning me-2"></i>
+                                심리적 거래 전략
+                            </li>
+                        </ul>
+                        <div class="text-center mt-3">
+                            <span class="badge bg-warning text-dark">8-12시간 소요</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm learning-path-card" data-level="advanced">
+                    <div class="card-header bg-danger text-white text-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-crown me-2"></i>고급자 과정
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center mb-3">
+                            <div class="progress-circle bg-danger text-white d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 50%;">
+                                <span class="fw-bold">8+</span>
+                            </div>
+                        </div>
+                        <h6 class="fw-bold text-center mb-3">전문가 전략</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-check text-danger me-2"></i>
+                                옵션 거래 마스터
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-danger me-2"></i>
+                                알고리즘 거래
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-danger me-2"></i>
+                                고급 헤징 전략
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-danger me-2"></i>
+                                기관투자자 전략
+                            </li>
+                        </ul>
+                        <div class="text-center mt-3">
+                            <span class="badge bg-danger">15+ 시간 소요</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Guide Categories -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center mb-4">
+            <div class="col">
+                <h2 class="fw-bold">카테고리별 가이드</h2>
+            </div>
+            <div class="col-auto">
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-primary active" data-filter="all">전체</button>
+                    <button type="button" class="btn btn-outline-primary" data-filter="basics">기초</button>
+                    <button type="button" class="btn btn-outline-primary" data-filter="futures">선물</button>
+                    <button type="button" class="btn btn-outline-primary" data-filter="options">옵션</button>
+                    <button type="button" class="btn btn-outline-primary" data-filter="strategy">전략</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row g-4" id="guidesContainer">
+            <!-- Basic Guides -->
+            <div class="col-lg-4 col-md-6 guide-item" data-category="basics">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="guide-icon bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div>
+                                <span class="badge bg-success mb-1">기초</span>
+                                <h5 class="fw-bold mb-0">가상화폐 거래 입문</h5>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-3">
+                            가상화폐 거래의 기본 개념부터 첫 거래까지, 
+                            초보자를 위한 완벽한 가이드입니다.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>30분 소요
+                            </small>
+                            <small class="text-muted">
+                                <i class="fas fa-signal me-1"></i>초급
+                            </small>
+                        </div>
+                        <a href="/guide/crypto-basics" class="btn btn-outline-success w-100">
+                            <i class="fas fa-play me-1"></i>학습 시작
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 guide-item" data-category="futures">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="guide-icon bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <span class="badge bg-primary mb-1">선물</span>
+                                <h5 class="fw-bold mb-0">선물 거래 기초</h5>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-3">
+                            선물 거래의 원리와 레버리지 사용법, 
+                            안전한 거래를 위한 필수 지식을 배워보세요.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>45분 소요
+                            </small>
+                            <small class="text-muted">
+                                <i class="fas fa-signal me-1"></i>초급
+                            </small>
+                        </div>
+                        <a href="/guide/futures-basics" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-play me-1"></i>학습 시작
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 guide-item" data-category="options">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="guide-icon bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div>
+                                <span class="badge bg-warning text-dark mb-1">옵션</span>
+                                <h5 class="fw-bold mb-0">옵션 거래 전략</h5>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-3">
+                            콜/풋 옵션의 이해부터 고급 전략까지, 
+                            옵션 거래의 모든 것을 마스터하세요.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>60분 소요
+                            </small>
+                            <small class="text-muted">
+                                <i class="fas fa-signal me-1"></i>중급
+                            </small>
+                        </div>
+                        <a href="/guide/options-strategy" class="btn btn-outline-warning w-100">
+                            <i class="fas fa-play me-1"></i>학습 시작
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 guide-item" data-category="strategy">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="guide-icon bg-danger text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <span class="badge bg-danger mb-1">전략</span>
+                                <h5 class="fw-bold mb-0">리스크 관리</h5>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-3">
+                            손실을 최소화하고 수익을 극대화하는 
+                            체계적인 리스크 관리 방법을 배워보세요.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>40분 소요
+                            </small>
+                            <small class="text-muted">
+                                <i class="fas fa-signal me-1"></i>중급
+                            </small>
+                        </div>
+                        <a href="/guide/risk-management" class="btn btn-outline-danger w-100">
+                            <i class="fas fa-play me-1"></i>학습 시작
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 guide-item" data-category="strategy">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="guide-icon bg-info text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div>
+                                <span class="badge bg-info mb-1">전략</span>
+                                <h5 class="fw-bold mb-0">거래 심리학</h5>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-3">
+                            감정에 휘둘리지 않는 거래를 위한 
+                            심리적 접근법과 멘탈 관리 기법을 익혀보세요.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>35분 소요
+                            </small>
+                            <small class="text-muted">
+                                <i class="fas fa-signal me-1"></i>중급
+                            </small>
+                        </div>
+                        <a href="/guide/trading-psychology" class="btn btn-outline-info w-100">
+                            <i class="fas fa-play me-1"></i>학습 시작
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 guide-item" data-category="basics">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="guide-icon bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div>
+                                <span class="badge bg-secondary mb-1">기초</span>
+                                <h5 class="fw-bold mb-0">차트 분석 입문</h5>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-3">
+                            캔들스틱 차트 읽는 법부터 기본적인 
+                            기술적 분석까지 차트의 기초를 배워보세요.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>50분 소요
+                            </small>
+                            <small class="text-muted">
+                                <i class="fas fa-signal me-1"></i>초급
+                            </small>
+                        </div>
+                        <a href="/guide/chart-analysis" class="btn btn-outline-secondary w-100">
+                            <i class="fas fa-play me-1"></i>학습 시작
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Guides -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="fw-bold text-center mb-5">인기 가이드</h2>
+        
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="row g-0 h-100">
+                        <div class="col-md-4">
+                            <div class="card-img-placeholder bg-primary d-flex align-items-center justify-content-center h-100">
+                                <i class="fas fa-rocket fa-3x text-white"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body h-100 d-flex flex-column">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="badge bg-primary me-2">HOT</span>
+                                    <small class="text-muted">조회수 15,234</small>
+                                </div>
+                                <h5 class="fw-bold mb-2">바이낸스 완벽 가이드</h5>
+                                <p class="text-muted mb-3 flex-grow-1">
+                                    세계 최대 거래소 바이낸스의 모든 기능을 
+                                    마스터하는 완벽한 가이드입니다.
+                                </p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">90분 소요</small>
+                                    <a href="/guide/binance-complete" class="btn btn-primary btn-sm">
+                                        시작하기
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="row g-0 h-100">
+                        <div class="col-md-4">
+                            <div class="card-img-placeholder bg-success d-flex align-items-center justify-content-center h-100">
+                                <i class="fas fa-coins fa-3x text-white"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body h-100 d-flex flex-column">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="badge bg-success me-2">인기</span>
+                                    <small class="text-muted">조회수 12,891</small>
+                                </div>
+                                <h5 class="fw-bold mb-2">DeFi 수익 농사 가이드</h5>
+                                <p class="text-muted mb-3 flex-grow-1">
+                                    탈중앙화 금융에서 안전하게 수익을 
+                                    창출하는 방법을 단계별로 알려드립니다.
+                                </p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">75분 소요</small>
+                                    <a href="/guide/defi-farming" class="btn btn-success btn-sm">
+                                        시작하기
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-3">지금 바로 거래를 시작해보세요!</h2>
+        <p class="lead mb-4">
+            가이드를 통해 배운 지식을 실전에 적용하고, 
+            리퍼럴 보너스로 더 많은 혜택을 받아보세요.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{{ url_for('exchanges') }}" class="btn btn-warning btn-lg">
+                <i class="fas fa-external-link-alt me-2"></i>거래소 선택하기
+            </a>
+            <a href="{{ url_for('news') }}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-newspaper me-2"></i>최신 뉴스 보기
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Category filter functionality
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const guideItems = document.querySelectorAll('.guide-item');
+    
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const filter = this.getAttribute('data-filter');
+            
+            // Update active button
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Filter guide items
+            guideItems.forEach(item => {
+                if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                    item.style.display = '';
+                    item.classList.add('fade-in-up');
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+    
+    // Learning path card interactions
+    const learningCards = document.querySelectorAll('.learning-path-card');
+    
+    learningCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const level = this.getAttribute('data-level');
+            
+            // Remove active class from all cards
+            learningCards.forEach(c => c.classList.remove('active'));
+            
+            // Add active class to clicked card
+            this.classList.add('active');
+            
+            // Filter guides based on level
+            filterGuidesByLevel(level);
+        });
+    });
+    
+    function filterGuidesByLevel(level) {
+        const levelMap = {
+            'beginner': ['basics'],
+            'intermediate': ['futures', 'strategy'],
+            'advanced': ['options', 'strategy']
+        };
+        
+        const categories = levelMap[level] || [];
+        
+        guideItems.forEach(item => {
+            const category = item.getAttribute('data-category');
+            if (categories.includes(category)) {
+                item.style.display = '';
+                item.classList.add('highlight');
+                setTimeout(() => item.classList.remove('highlight'), 2000);
+            } else {
+                item.style.opacity = '0.5';
+                setTimeout(() => item.style.opacity = '1', 2000);
+            }
+        });
+    }
+    
+    // Progress tracking
+    const guideLinks = document.querySelectorAll('a[href^="/guide/"]');
+    
+    guideLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            const guideName = this.getAttribute('href').split('/').pop();
+            
+            // Track guide start
+            trackGuideStart(guideName);
+            
+            // Show loading state
+            const originalText = this.innerHTML;
+            this.innerHTML = '<span class="loading"></span> 로딩 중...';
+            
+            // Reset after delay (in real implementation, this would be handled by page navigation)
+            setTimeout(() => {
+                this.innerHTML = originalText;
+            }, 1000);
+        });
+    });
+    
+    function trackGuideStart(guideName) {
+        // Store in localStorage for progress tracking
+        const progress = JSON.parse(localStorage.getItem('guideProgress') || '{}');
+        progress[guideName] = {
+            started: new Date().toISOString(),
+            completed: false
+        };
+        localStorage.setItem('guideProgress', JSON.stringify(progress));
+        
+        console.log('Guide started:', guideName);
+    }
+});
+</script>
+
+<style>
+.learning-path-card.active {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2) !important;
+}
+
+.guide-item.highlight {
+    transform: scale(1.02);
+    transition: all 0.3s ease;
+}
+
+.card-img-placeholder {
+    min-height: 150px;
+}
+
+.progress-circle {
+    font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+    .learning-path-card {
+        margin-bottom: 1rem;
+    }
+    
+    .card-img-placeholder {
+        min-height: 100px;
+    }
+}
+</style>
+{% endblock %}

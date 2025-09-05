@@ -1,0 +1,72 @@
+import { Exchange } from '../types';
+
+export const EXCHANGES: { [key: string]: Exchange } = {
+  binance: {
+    id: 'binance',
+    name: 'Binance',
+    logo: '/images/binance-logo.png',
+    rating: 4.8,
+    fees: '0.02% - 0.10%',
+    leverage: '최대 125x',
+    bonus: '첫 입금 시 10% 캐시백',
+    referral_link: process.env.REACT_APP_BINANCE_REFERRAL_URL || 'https://accounts.binance.com/register?ref=YOUR_REF_CODE',
+    pros: ['세계 최대 거래량', '다양한 거래 옵션', '높은 보안성', '풍부한 유동성'],
+    cons: ['복잡한 인터페이스', '한국 서비스 제한'],
+    description: '세계 최대의 암호화폐 거래소로 선물 및 옵션 거래에 최적화된 플랫폼입니다.',
+    supported_coins: ['BTC', 'ETH', 'BNB', 'ADA', 'SOL', 'DOT', 'LINK', 'UNI', 'AVAX', 'MATIC'],
+    security_features: ['2FA 인증', '화이트리스트', '콜드 스토리지', '보험 기금'],
+    trading_volume_24h: '$15.2B',
+    established_year: 2017
+  },
+  bybit: {
+    id: 'bybit',
+    name: 'Bybit',
+    logo: '/images/bybit-logo.png',
+    rating: 4.6,
+    fees: '0.01% - 0.075%',
+    leverage: '최대 100x',
+    bonus: '신규 가입 시 $30 보너스',
+    referral_link: process.env.REACT_APP_BYBIT_REFERRAL_URL || 'https://www.bybit.com/register?affiliate_id=YOUR_REF_CODE',
+    pros: ['사용자 친화적 인터페이스', '빠른 실행 속도', '24/7 고객 지원', '낮은 수수료'],
+    cons: ['상대적으로 적은 거래량', '제한된 현물 거래'],
+    description: '파생상품 거래에 특화된 플랫폼으로 초보자도 쉽게 사용할 수 있습니다.',
+    supported_coins: ['BTC', 'ETH', 'SOL', 'ADA', 'DOT', 'LINK', 'UNI', 'AVAX'],
+    security_features: ['멀티시그 지갑', '2FA 인증', '화이트리스트', '보험 기금'],
+    trading_volume_24h: '$8.7B',
+    established_year: 2018
+  },
+  okx: {
+    id: 'okx',
+    name: 'OKX',
+    logo: '/images/okx-logo.png',
+    rating: 4.5,
+    fees: '0.02% - 0.08%',
+    leverage: '최대 100x',
+    bonus: '거래 수수료 20% 할인',
+    referral_link: process.env.REACT_APP_OKX_REFERRAL_URL || 'https://www.okx.com/join/YOUR_REF_CODE',
+    pros: ['다양한 금융 상품', '고급 거래 도구', '경쟁력 있는 수수료', 'DeFi 통합'],
+    cons: ['복잡한 기능', '학습 곡선 존재'],
+    description: '전문 트레이더를 위한 고급 기능과 도구를 제공하는 종합 거래소입니다.',
+    supported_coins: ['BTC', 'ETH', 'OKB', 'SOL', 'ADA', 'DOT', 'LINK', 'UNI', 'AVAX', 'MATIC'],
+    security_features: ['멀티시그 지갑', '2FA 인증', '화이트리스트', '보험 기금', 'MPC 기술'],
+    trading_volume_24h: '$6.8B',
+    established_year: 2017
+  },
+  deribit: {
+    id: 'deribit',
+    name: 'Deribit',
+    logo: '/images/deribit-logo.png',
+    rating: 4.3,
+    fees: '0.00% - 0.125%',
+    leverage: '최대 100x',
+    bonus: '첫 거래 수수료 면제',
+    referral_link: process.env.REACT_APP_DERIBIT_REFERRAL_URL || 'https://www.deribit.com/reg-YOUR_REF_CODE',
+    pros: ['옵션 거래 전문', '높은 유동성', '고급 거래 도구', '전문 트레이더 지향'],
+    cons: ['제한된 코인 지원', '복잡한 인터페이스'],
+    description: '비트코인과 이더리움 옵션 거래에 특화된 전문 플랫폼입니다.',
+    supported_coins: ['BTC', 'ETH', 'SOL'],
+    security_features: ['멀티시그 지갑', '2FA 인증', '화이트리스트', '콜드 스토리지'],
+    trading_volume_24h: '$2.1B',
+    established_year: 2016
+  }
+};

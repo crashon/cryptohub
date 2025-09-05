@@ -1,0 +1,435 @@
+{% extends "base.html" %}
+
+{% block title %}거래소 리뷰 - CryptoFuturesHub{% endblock %}
+
+{% block meta_description %}가상화폐 선물/옵션 거래소 전체 리스트와 상세 비교. Binance, Bybit, OKX 등 주요 거래소의 수수료, 레버리지, 보안성을 한눈에 비교하세요.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-3">거래소 리뷰 & 비교</h1>
+                <p class="lead text-muted">
+                    전문가가 엄선한 가상화폐 선물/옵션 거래소를 상세히 비교하고, 
+                    최고의 리퍼럴 보너스로 거래를 시작하세요.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <div class="d-flex gap-2 justify-content-lg-end">
+                    <button class="btn btn-outline-primary" id="gridView">
+                        <i class="fas fa-th me-1"></i>그리드
+                    </button>
+                    <button class="btn btn-primary" id="listView">
+                        <i class="fas fa-list me-1"></i>리스트
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Filter Section -->
+<section class="py-3 bg-white border-bottom">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fas fa-search"></i>
+                    </span>
+                    <input type="text" class="form-control" id="searchInput" 
+                           placeholder="거래소 이름으로 검색...">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="d-flex gap-2 justify-content-md-end mt-2 mt-md-0">
+                    <select class="form-select" id="sortBy" style="max-width: 200px;">
+                        <option value="rating">평점순</option>
+                        <option value="fees">수수료순</option>
+                        <option value="leverage">레버리지순</option>
+                        <option value="name">이름순</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Exchanges Grid/List -->
+<section class="py-5">
+    <div class="container">
+        <!-- Grid View -->
+        <div id="exchangesGrid" class="row g-4">
+            {% for exchange_id, exchange in exchanges.items() %}
+            <div class="col-lg-4 col-md-6 exchange-card" data-name="{{ exchange.name.lower() }}" 
+                 data-rating="{{ exchange.rating }}" data-fees="{{ exchange.fees }}" 
+                 data-leverage="{{ exchange.leverage }}">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-header bg-transparent border-0 text-center py-4">
+                        <div class="exchange-logo-large mb-3">
+                            <i class="fas fa-coins fa-3x text-warning"></i>
+                        </div>
+                        <h4 class="fw-bold mb-1">{{ exchange.name }}</h4>
+                        <div class="rating mb-2">
+                            {% for i in range(5) %}
+                                {% if i < exchange.rating %}
+                                    <i class="fas fa-star text-warning"></i>
+                                {% else %}
+                                    <i class="far fa-star text-muted"></i>
+                                {% endif %}
+                            {% endfor %}
+                            <span class="ms-2 text-muted">{{ exchange.rating }}/5</span>
+                        </div>
+                        <span class="badge bg-success fs-6">{{ exchange.bonus }}</span>
+                    </div>
+                    
+                    <div class="card-body">
+                        <p class="text-muted mb-3">{{ exchange.description }}</p>
+                        
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <div class="text-center">
+                                    <div class="fw-bold text-primary">{{ exchange.fees }}</div>
+                                    <small class="text-muted">거래 수수료</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-center">
+                                    <div class="fw-bold text-info">{{ exchange.leverage }}</div>
+                                    <small class="text-muted">최대 레버리지</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pros & Cons -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold text-success mb-2">
+                                <i class="fas fa-check-circle me-1"></i>장점
+                            </h6>
+                            <ul class="list-unstyled">
+                                {% for pro in exchange.pros[:2] %}
+                                <li class="text-success mb-1">
+                                    <i class="fas fa-plus fa-xs me-2"></i>{{ pro }}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                            
+                            <h6 class="fw-bold text-danger mb-2">
+                                <i class="fas fa-exclamation-circle me-1"></i>단점
+                            </h6>
+                            <ul class="list-unstyled">
+                                {% for con in exchange.cons[:2] %}
+                                <li class="text-danger mb-1">
+                                    <i class="fas fa-minus fa-xs me-2"></i>{{ con }}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer bg-transparent border-0 pt-0">
+                        <div class="d-grid gap-2">
+                            <a href="{{ exchange.referral_link }}" 
+                               class="btn btn-warning btn-lg referral-btn" 
+                               data-exchange="{{ exchange_id }}"
+                               target="_blank">
+                                <i class="fas fa-external-link-alt me-2"></i>
+                                {{ exchange.name }}에서 시작하기
+                            </a>
+                            <a href="{{ url_for('exchange_detail', exchange_id=exchange_id) }}" 
+                               class="btn btn-outline-primary">
+                                <i class="fas fa-info-circle me-1"></i>상세 리뷰 보기
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- List View (Hidden by default) -->
+        <div id="exchangesList" class="d-none">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>거래소</th>
+                            <th>평점</th>
+                            <th>수수료</th>
+                            <th>레버리지</th>
+                            <th>보너스</th>
+                            <th>특징</th>
+                            <th>액션</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for exchange_id, exchange in exchanges.items() %}
+                        <tr class="exchange-row" data-name="{{ exchange.name.lower() }}">
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="exchange-logo me-3">
+                                        <i class="fas fa-coins text-warning"></i>
+                                    </div>
+                                    <div>
+                                        <strong>{{ exchange.name }}</strong>
+                                        <br>
+                                        <small class="text-muted">{{ exchange.description[:60] }}...</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="rating">
+                                    {% for i in range(5) %}
+                                        {% if i < exchange.rating %}
+                                            <i class="fas fa-star text-warning"></i>
+                                        {% else %}
+                                            <i class="far fa-star text-muted"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                    <br>
+                                    <small class="text-muted">{{ exchange.rating }}/5</small>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-success">{{ exchange.fees }}</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-info">{{ exchange.leverage }}</span>
+                            </td>
+                            <td>
+                                <small class="text-success fw-bold">{{ exchange.bonus }}</small>
+                            </td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-1">
+                                    {% for pro in exchange.pros[:2] %}
+                                    <span class="badge bg-light text-dark">{{ pro }}</span>
+                                    {% endfor %}
+                                </div>
+                            </td>
+                            <td>
+                                <div class="btn-group-vertical gap-1">
+                                    <a href="{{ exchange.referral_link }}" 
+                                       class="btn btn-warning btn-sm referral-btn" 
+                                       data-exchange="{{ exchange_id }}"
+                                       target="_blank">
+                                        <i class="fas fa-external-link-alt me-1"></i>가입
+                                    </a>
+                                    <a href="{{ url_for('exchange_detail', exchange_id=exchange_id) }}" 
+                                       class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-info me-1"></i>상세
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Comparison Tool -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">거래소 비교 도구</h2>
+            <p class="text-muted">최대 3개 거래소를 선택하여 상세 비교해보세요</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card border-0 shadow">
+                    <div class="card-body p-4">
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">거래소 1</label>
+                                <select class="form-select" id="compare1">
+                                    <option value="">선택하세요</option>
+                                    {% for exchange_id, exchange in exchanges.items() %}
+                                    <option value="{{ exchange_id }}">{{ exchange.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">거래소 2</label>
+                                <select class="form-select" id="compare2">
+                                    <option value="">선택하세요</option>
+                                    {% for exchange_id, exchange in exchanges.items() %}
+                                    <option value="{{ exchange_id }}">{{ exchange.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">거래소 3</label>
+                                <select class="form-select" id="compare3">
+                                    <option value="">선택하세요</option>
+                                    {% for exchange_id, exchange in exchanges.items() %}
+                                    <option value="{{ exchange_id }}">{{ exchange.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-3">
+                            <button class="btn btn-primary btn-lg" id="compareBtn">
+                                <i class="fas fa-balance-scale me-2"></i>비교하기
+                            </button>
+                        </div>
+                        
+                        <!-- Comparison Results -->
+                        <div id="comparisonResults" class="mt-4 d-none">
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="table-primary">
+                                        <tr>
+                                            <th>항목</th>
+                                            <th id="compareHeader1"></th>
+                                            <th id="compareHeader2"></th>
+                                            <th id="compareHeader3"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="comparisonTableBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-3">아직 결정하지 못하셨나요?</h2>
+        <p class="lead mb-4">
+            전문가 가이드를 통해 자신에게 맞는 거래소를 찾아보세요
+        </p>
+        <a href="{{ url_for('guides') }}" class="btn btn-warning btn-lg me-3">
+            <i class="fas fa-book me-2"></i>가이드 보기
+        </a>
+        <a href="{{ url_for('news') }}" class="btn btn-outline-light btn-lg">
+            <i class="fas fa-newspaper me-2"></i>최신 뉴스
+        </a>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const gridView = document.getElementById('gridView');
+    const listView = document.getElementById('listView');
+    const exchangesGrid = document.getElementById('exchangesGrid');
+    const exchangesList = document.getElementById('exchangesList');
+    const searchInput = document.getElementById('searchInput');
+    const sortBy = document.getElementById('sortBy');
+    
+    // View toggle
+    gridView.addEventListener('click', function() {
+        exchangesGrid.classList.remove('d-none');
+        exchangesList.classList.add('d-none');
+        gridView.classList.add('btn-primary');
+        gridView.classList.remove('btn-outline-primary');
+        listView.classList.remove('btn-primary');
+        listView.classList.add('btn-outline-primary');
+    });
+    
+    listView.addEventListener('click', function() {
+        exchangesList.classList.remove('d-none');
+        exchangesGrid.classList.add('d-none');
+        listView.classList.add('btn-primary');
+        listView.classList.remove('btn-outline-primary');
+        gridView.classList.remove('btn-primary');
+        gridView.classList.add('btn-outline-primary');
+    });
+    
+    // Search functionality
+    searchInput.addEventListener('input', function() {
+        const query = this.value.toLowerCase();
+        const cards = document.querySelectorAll('.exchange-card');
+        const rows = document.querySelectorAll('.exchange-row');
+        
+        cards.forEach(card => {
+            const name = card.getAttribute('data-name');
+            card.style.display = name.includes(query) ? '' : 'none';
+        });
+        
+        rows.forEach(row => {
+            const name = row.getAttribute('data-name');
+            row.style.display = name.includes(query) ? '' : 'none';
+        });
+    });
+    
+    // Comparison tool
+    const compareBtn = document.getElementById('compareBtn');
+    const comparisonResults = document.getElementById('comparisonResults');
+    
+    compareBtn.addEventListener('click', function() {
+        const exchange1 = document.getElementById('compare1').value;
+        const exchange2 = document.getElementById('compare2').value;
+        const exchange3 = document.getElementById('compare3').value;
+        
+        if (!exchange1 && !exchange2 && !exchange3) {
+            alert('최소 2개의 거래소를 선택해주세요.');
+            return;
+        }
+        
+        const selectedExchanges = [exchange1, exchange2, exchange3].filter(Boolean);
+        if (selectedExchanges.length < 2) {
+            alert('최소 2개의 거래소를 선택해주세요.');
+            return;
+        }
+        
+        showComparison(selectedExchanges);
+    });
+    
+    function showComparison(exchanges) {
+        const exchangeData = {{ exchanges | tojson }};
+        const tableBody = document.getElementById('comparisonTableBody');
+        const headers = ['compareHeader1', 'compareHeader2', 'compareHeader3'];
+        
+        // Set headers
+        exchanges.forEach((exchangeId, index) => {
+            if (exchangeId && exchangeData[exchangeId]) {
+                document.getElementById(headers[index]).textContent = exchangeData[exchangeId].name;
+            }
+        });
+        
+        // Clear previous results
+        tableBody.innerHTML = '';
+        
+        // Comparison rows
+        const comparisonItems = [
+            { label: '평점', key: 'rating', suffix: '/5' },
+            { label: '거래 수수료', key: 'fees' },
+            { label: '최대 레버리지', key: 'leverage' },
+            { label: '가입 보너스', key: 'bonus' }
+        ];
+        
+        comparisonItems.forEach(item => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td class="fw-bold">${item.label}</td>
+                ${exchanges.map(exchangeId => {
+                    if (exchangeId && exchangeData[exchangeId]) {
+                        const value = exchangeData[exchangeId][item.key];
+                        return `<td>${value}${item.suffix || ''}</td>`;
+                    }
+                    return '<td>-</td>';
+                }).join('')}
+            `;
+            tableBody.appendChild(row);
+        });
+        
+        comparisonResults.classList.remove('d-none');
+        comparisonResults.scrollIntoView({ behavior: 'smooth' });
+    }
+});
+</script>
+{% endblock %}

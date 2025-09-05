@@ -1,0 +1,12 @@
+[project]
+name = "crypto-hub"
+version = "0.1.0"
+description = "CryptoFuturesHub - 가상화폐 선물/옵션 거래소 소개 사이트"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "flask>=3.0.0",
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0",
+    "jinja2>=3.1.0"
+]

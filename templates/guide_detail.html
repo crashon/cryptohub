@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}{{ guide.title }} - CryptoFuturesHub 가이드{% endblock %}
+
+{% block meta_description %}{{ guide.description }}{% endblock %}
+
+{% block content %}
+<!-- Guide Header -->
+<section class="py-5 bg-gradient-primary text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <nav aria-label="breadcrumb" class="mb-3">
+                    <ol class="breadcrumb text-white-50">
+                        <li class="breadcrumb-item"><a href="{{ url_for('home') }}" class="text-white-50">홈</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url_for('guides') }}" class="text-white-50">가이드</a></li>
+                        <li class="breadcrumb-item active text-white" aria-current="page">{{ guide.title }}</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 fw-bold mb-3">{{ guide.title }}</h1>
+                <p class="lead mb-4">{{ guide.description }}</p>
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <span class="badge bg-warning fs-6 px-3 py-2">
+                        <i class="fas fa-signal me-1"></i>{{ guide.difficulty }}
+                    </span>
+                    <span class="badge bg-info fs-6 px-3 py-2">
+                        <i class="fas fa-clock me-1"></i>{{ guide.duration }}
+                    </span>
+                    <span class="badge bg-success fs-6 px-3 py-2">
+                        <i class="fas fa-users me-1"></i>{{ guide.students }}명 수강
+                    </span>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center">
+                <div class="feature-icon-xl mb-3">
+                    <i class="{{ guide.icon }} fa-4x text-warning"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Guide Content -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <div class="card shadow-lg border-0 mb-5">
+                    <div class="card-body p-5">
+                        {{ guide.content | safe }}
+                    </div>
+                </div>
+
+                <!-- Related Guides -->
+                {% if related_guides %}
+                <div class="card shadow-lg border-0">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="card-title mb-0">
+                            <i class="fas fa-book me-2"></i>관련 가이드
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            {% for related in related_guides %}
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{ related.title }}</h5>
+                                        <p class="card-text text-muted">{{ related.description }}</p>
+                                        <a href="/guide/{{ related.id }}" class="btn btn-outline-primary btn-sm">
+                                            학습하기 <i class="fas fa-arrow-right ms-1"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Progress Card -->
+                <div class="card shadow-lg border-0 mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-chart-line me-2"></i>학습 진도
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="progress mb-3" style="height: 10px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 0%" id="progress-bar">
+                                <span class="sr-only">0% 완료</span>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <small class="text-muted">진도율</small>
+                            <small class="text-success fw-bold" id="progress-text">0%</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card shadow-lg border-0 mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-rocket me-2"></i>바로 시작하기
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            {% for exchange_id, exchange in exchanges.items() %}
+                            <a href="{{ exchange.referral_link }}" 
+                               class="btn btn-outline-primary btn-sm referral-btn"
+                               data-exchange="{{ exchange_id }}"
+                               target="_blank">
+                                <i class="fas fa-external-link-alt me-1"></i>{{ exchange.name }}에서 시작
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table of Contents -->
+                <div class="card shadow-lg border-0">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-list me-2"></i>목차
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group list-group-flush" id="table-of-contents">
+                            <!-- Table of contents will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-light">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-4">학습을 완료하셨나요?</h2>
+        <p class="lead text-muted mb-4">이제 실제 거래를 시작해보세요!</p>
+        <div class="row justify-content-center">
+            {% for exchange_id, exchange in exchanges.items() %}
+            <div class="col-md-6 col-lg-3 mb-3">
+                <a href="{{ exchange.referral_link }}" 
+                   class="btn btn-outline-primary w-100 referral-btn"
+                   data-exchange="{{ exchange_id }}"
+                   target="_blank">
+                    <i class="fas fa-external-link-alt me-1"></i>{{ exchange.name }}
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Generate table of contents
+document.addEventListener('DOMContentLoaded', function() {
+    const headings = document.querySelectorAll('h2, h3, h4');
+    const toc = document.getElementById('table-of-contents');
+    
+    headings.forEach((heading, index) => {
+        const id = `heading-${index}`;
+        heading.id = id;
+        
+        const tocItem = document.createElement('a');
+        tocItem.href = `#${id}`;
+        tocItem.className = `list-group-item list-group-item-action ${heading.tagName === 'H2' ? 'fw-bold' : ''}`;
+        tocItem.textContent = heading.textContent;
+        tocItem.style.paddingLeft = heading.tagName === 'H3' ? '1.5rem' : heading.tagName === 'H4' ? '2rem' : '0.75rem';
+        
+        toc.appendChild(tocItem);
+    });
+    
+    // Progress tracking
+    let progress = 0;
+    const progressBar = document.getElementById('progress-bar');
+    const progressText = document.getElementById('progress-text');
+    
+    // Simulate reading progress
+    window.addEventListener('scroll', function() {
+        const scrolled = window.pageYOffset;
+        const maxHeight = document.body.scrollHeight - window.innerHeight;
+        progress = Math.min(100, Math.round((scrolled / maxHeight) * 100));
+        
+        progressBar.style.width = progress + '%';
+        progressText.textContent = progress + '%';
+        
+        if (progress > 90) {
+            progressBar.classList.remove('bg-success');
+            progressBar.classList.add('bg-warning');
+        }
+    });
+});
+</script>
+{% endblock %}

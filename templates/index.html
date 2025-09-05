@@ -1,0 +1,398 @@
+{% extends "base.html" %}
+
+{% block title %}CryptoFuturesHub - 최고의 가상화폐 선물/옵션 거래소 가이드{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-gradient-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    최고의 가상화폐 선물/옵션 거래소를 
+                    <span class="text-warning">한눈에!</span>
+                </h1>
+                <p class="lead mb-4">
+                    전문가가 엄선한 거래소 비교와 리퍼럴 보너스로 
+                    안전하고 수익성 높은 거래를 시작하세요.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#exchanges-ranking" class="btn btn-warning btn-lg px-4">
+                        <i class="fas fa-rocket me-2"></i>지금 시작하기
+                    </a>
+                    <a href="{{ url_for('guides') }}" class="btn btn-outline-light btn-lg px-4">
+                        <i class="fas fa-book me-2"></i>가이드 보기
+                    </a>
+                </div>
+                
+                <!-- Stats -->
+                <div class="row mt-5">
+                    <div class="col-4">
+                        <div class="text-center">
+                            <h3 class="fw-bold text-warning">10+</h3>
+                            <small>거래소 리뷰</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-center">
+                            <h3 class="fw-bold text-warning">50+</h3>
+                            <small>전문 가이드</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-center">
+                            <h3 class="fw-bold text-warning">$1000+</h3>
+                            <small>리퍼럴 보너스</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image text-center">
+                    <i class="fas fa-chart-line display-1 text-warning opacity-75"></i>
+                    <div class="mt-4">
+                        <div class="card bg-dark border-warning">
+                            <div class="card-body">
+                                <h5 class="text-warning">🎉 특별 혜택</h5>
+                                <p class="mb-0">신규 가입 시 최대 <strong class="text-warning">$100 보너스</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Exchange Ranking Section -->
+<section id="exchanges-ranking" class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">인기 거래소 랭킹</h2>
+            <p class="text-muted">전문가가 선정한 최고의 가상화폐 선물/옵션 거래소</p>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>순위</th>
+                        <th>거래소</th>
+                        <th>평점</th>
+                        <th>수수료</th>
+                        <th>레버리지</th>
+                        <th>보너스</th>
+                        <th>액션</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for exchange_id, exchange in exchanges.items() %}
+                    <tr>
+                        <td>
+                            <span class="badge bg-primary">{{ loop.index }}</span>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="exchange-logo me-3">
+                                    <i class="fas fa-coins text-warning"></i>
+                                </div>
+                                <div>
+                                    <strong>{{ exchange.name }}</strong>
+                                    <br>
+                                    <small class="text-muted">{{ exchange.description[:50] }}...</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rating">
+                                {% for i in range(5) %}
+                                    {% if i < exchange.rating %}
+                                        <i class="fas fa-star text-warning"></i>
+                                    {% else %}
+                                        <i class="far fa-star text-muted"></i>
+                                    {% endif %}
+                                {% endfor %}
+                                <br>
+                                <small class="text-muted">{{ exchange.rating }}/5</small>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-success">{{ exchange.fees }}</span>
+                        </td>
+                        <td>
+                            <span class="badge bg-info">{{ exchange.leverage }}</span>
+                        </td>
+                        <td>
+                            <small class="text-success fw-bold">{{ exchange.bonus }}</small>
+                        </td>
+                        <td>
+                            <div class="btn-group-vertical gap-1">
+                                <a href="{{ exchange.referral_link }}" 
+                                   class="btn btn-warning btn-sm referral-btn" 
+                                   data-exchange="{{ exchange_id }}"
+                                   target="_blank">
+                                    <i class="fas fa-external-link-alt me-1"></i>가입하기
+                                </a>
+                                <a href="{{ url_for('exchange_detail', exchange_id=exchange_id) }}" 
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-info-circle me-1"></i>상세보기
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{{ url_for('exchanges') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-list me-2"></i>모든 거래소 보기
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">왜 CryptoFuturesHub인가?</h2>
+            <p class="text-muted">전문적이고 신뢰할 수 있는 정보를 제공합니다</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-shield-alt fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="fw-bold">안전한 거래소만 선별</h5>
+                        <p class="text-muted">
+                            보안성과 신뢰성을 검증받은 거래소만을 엄선하여 소개합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-gift fa-3x text-success"></i>
+                        </div>
+                        <h5 class="fw-bold">최고의 리퍼럴 보너스</h5>
+                        <p class="text-muted">
+                            독점 파트너십을 통해 최대한의 가입 혜택을 제공합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-graduation-cap fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="fw-bold">전문가 교육 콘텐츠</h5>
+                        <p class="text-muted">
+                            초보자부터 전문가까지 모든 레벨의 교육 자료를 제공합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest News Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center mb-4">
+            <div class="col">
+                <h2 class="fw-bold">최신 뉴스 & 인사이트</h2>
+            </div>
+            <div class="col-auto">
+                <a href="{{ url_for('news') }}" class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-right me-1"></i>더 보기
+                </a>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-primary me-2">HOT</span>
+                            <small class="text-muted">2024-01-15</small>
+                        </div>
+                        <h5 class="card-title">2024년 최고의 암호화폐 선물 거래소 TOP 5</h5>
+                        <p class="card-text text-muted">
+                            전문가가 선정한 올해 최고의 선물 거래소를 소개합니다. 
+                            수수료, 보안, 사용성을 종합적으로 분석했습니다.
+                        </p>
+                        <a href="/news/top-futures-exchanges-2024" class="btn btn-sm btn-outline-primary">
+                            읽어보기 <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-success me-2">가이드</span>
+                            <small class="text-muted">2024-01-10</small>
+                        </div>
+                        <h5 class="card-title">비트코인 옵션 거래 완벽 가이드</h5>
+                        <p class="card-text text-muted">
+                            비트코인 옵션 거래의 모든 것을 알아보세요. 
+                            기초부터 고급 전략까지 단계별로 설명합니다.
+                        </p>
+                        <a href="/news/bitcoin-options-guide" class="btn btn-sm btn-outline-primary">
+                            읽어보기 <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section id="newsletter" class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="fw-bold mb-3">
+                    <i class="fas fa-envelope me-2"></i>뉴스레터 구독
+                </h2>
+                <p class="lead mb-4">
+                    최신 거래소 정보와 리퍼럴 보너스 소식을 가장 먼저 받아보세요!
+                </p>
+                
+                <form class="newsletter-form" id="newsletterForm">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="input-group input-group-lg">
+                                <input type="email" 
+                                       class="form-control" 
+                                       placeholder="이메일 주소를 입력하세요"
+                                       required>
+                                <button class="btn btn-warning" type="submit">
+                                    <i class="fas fa-paper-plane me-1"></i>구독하기
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <small class="d-block mt-2 opacity-75">
+                        주 1회 발송, 언제든 구독 해지 가능합니다.
+                    </small>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">사용자 후기</h2>
+            <p class="text-muted">실제 사용자들의 생생한 후기를 확인해보세요</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            {% for i in range(5) %}
+                                <i class="fas fa-star text-warning"></i>
+                            {% endfor %}
+                        </div>
+                        <p class="card-text">
+                            "CryptoFuturesHub 덕분에 안전한 거래소를 찾을 수 있었고, 
+                            리퍼럴 보너스까지 받았습니다. 정말 유용한 사이트예요!"
+                        </p>
+                        <div class="mt-3">
+                            <strong>김○○</strong>
+                            <br>
+                            <small class="text-muted">암호화폐 투자자</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            {% for i in range(5) %}
+                                <i class="fas fa-star text-warning"></i>
+                            {% endfor %}
+                        </div>
+                        <p class="card-text">
+                            "선물 거래 초보자였는데 가이드가 정말 도움이 되었어요. 
+                            단계별로 자세히 설명되어 있어서 이해하기 쉬웠습니다."
+                        </p>
+                        <div class="mt-3">
+                            <strong>이○○</strong>
+                            <br>
+                            <small class="text-muted">선물거래 초보자</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            {% for i in range(5) %}
+                                <i class="fas fa-star text-warning"></i>
+                            {% endfor %}
+                        </div>
+                        <p class="card-text">
+                            "거래소 비교가 한눈에 보기 쉽게 정리되어 있어서 좋아요. 
+                            수수료와 레버리지를 비교해서 최적의 선택을 할 수 있었습니다."
+                        </p>
+                        <div class="mt-3">
+                            <strong>박○○</strong>
+                            <br>
+                            <small class="text-muted">전문 트레이더</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Newsletter form submission
+document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = this.querySelector('input[type="email"]').value;
+    
+    // Here you would typically send the email to your backend
+    alert('뉴스레터 구독이 완료되었습니다! 감사합니다.');
+    this.reset();
+});
+
+// Referral link tracking
+document.querySelectorAll('.referral-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        const exchange = this.getAttribute('data-exchange');
+        
+        // Track referral click
+        fetch('/track-referral?exchange=' + exchange)
+            .then(response => response.json())
+            .then(data => {
+                console.log('Referral tracked:', data);
+            });
+    });
+});
+</script>
+{% endblock %}

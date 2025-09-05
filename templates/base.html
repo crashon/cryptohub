@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}최고의 가상화폐 선물/옵션 거래소를 비교하고 리퍼럴 보너스로 시작하세요. 전문가 리뷰와 가이드 제공.{% endblock %}">
+    <meta name="keywords" content="가상화폐, 선물거래, 옵션거래, 바이낸스, 바이비트, 리퍼럴, 암호화폐">
+    <title>{% block title %}CryptoFuturesHub - 가상화폐 선물/옵션 거래소 가이드{% endblock %}</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- SEO Meta Tags -->
+    <meta property="og:title" content="{% block og_title %}CryptoFuturesHub - 가상화폐 선물/옵션 거래소 가이드{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}최고의 가상화폐 선물/옵션 거래소를 비교하고 리퍼럴 보너스로 시작하세요.{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url }}">
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "CryptoFuturesHub",
+        "description": "가상화폐 선물/옵션 거래소 비교 및 리퍼럴 가이드",
+        "url": "{{ request.url_root }}",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "{{ request.url_root }}exchanges?search={search_term_string}",
+            "query-input": "required name=search_term_string"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "CryptoFuturesHub",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "{{ request.url_root }}static/images/logo.png"
+            }
+        }
+    }
+    </script>
+    
+    <!-- Google Analytics -->
+    {% set ga_id = config.get('GOOGLE_ANALYTICS_ID', 'GA_MEASUREMENT_ID') %}
+    {% if ga_id != 'GA_MEASUREMENT_ID' %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '{{ ga_id }}');
+    </script>
+    {% endif %}
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ request.url }}">
+    
+    <!-- Robots meta -->
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    
+    <!-- Additional SEO meta tags -->
+    <meta name="author" content="CryptoFuturesHub">
+    <meta name="language" content="ko">
+    <meta name="geo.region" content="KR">
+    <meta name="geo.placename" content="South Korea">
+    
+    <!-- Open Graph additional tags -->
+    <meta property="og:site_name" content="CryptoFuturesHub">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="article:author" content="CryptoFuturesHub">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@cryptofutureshub">
+    <meta name="twitter:creator" content="@cryptofutureshub">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">
+                <i class="fas fa-chart-line me-2"></i>CryptoFuturesHub
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('home') }}">홈</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('exchanges') }}">거래소 리뷰</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('guides') }}">가이드</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('news') }}">뉴스</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-primary text-white ms-2 px-3" href="#newsletter">
+                            <i class="fas fa-envelope me-1"></i>뉴스레터
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-5 mt-3">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-chart-line me-2"></i>CryptoFuturesHub
+                    </h5>
+                    <p class="text-muted">
+                        가상화폐 선물/옵션 거래소의 모든 정보를 한곳에서 비교하고, 
+                        최고의 리퍼럴 보너스로 거래를 시작하세요.
+                    </p>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="fw-bold mb-3">메뉴</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="{{ url_for('home') }}" class="text-muted text-decoration-none">홈</a></li>
+                        <li><a href="{{ url_for('exchanges') }}" class="text-muted text-decoration-none">거래소</a></li>
+                        <li><a href="{{ url_for('guides') }}" class="text-muted text-decoration-none">가이드</a></li>
+                        <li><a href="{{ url_for('news') }}" class="text-muted text-decoration-none">뉴스</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="fw-bold mb-3">인기 거래소</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="{{ url_for('exchange_detail', exchange_id='binance') }}" class="text-muted text-decoration-none">Binance</a></li>
+                        <li><a href="{{ url_for('exchange_detail', exchange_id='bybit') }}" class="text-muted text-decoration-none">Bybit</a></li>
+                        <li><a href="{{ url_for('exchange_detail', exchange_id='okx') }}" class="text-muted text-decoration-none">OKX</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="fw-bold mb-3">연락처</h6>
+                    <p class="text-muted mb-1">
+                        <i class="fas fa-envelope me-2"></i>contact@cryptofutureshub.com
+                    </p>
+                    <div class="mt-3">
+                        <a href="#" class="text-muted me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-muted me-3"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="text-muted"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-muted mb-0">
+                        © 2024 CryptoFuturesHub. All rights reserved.
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-muted">
+                        <strong>면책 조항:</strong> 본 사이트는 투자 조언을 제공하지 않습니다. 
+                        모든 투자에는 손실 위험이 따릅니다.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>
